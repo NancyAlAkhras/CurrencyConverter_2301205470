@@ -29,6 +29,32 @@ namespace CurrencyConverter.Forms
             page.Dock = DockStyle.Fill;
             contentPanel.Controls.Add(page);
             page.Show();
+
+foreach (Control control in page.Controls)
+{
+    if (control is Label)
+    {
+        Label label = (Label)control;
+
+        if (label.Name == "rateLabel")
+        {
+            label.RightToLeft = RightToLeft.No;
+            label.TextAlign = ContentAlignment.MiddleRight;
+        }
+        else
+        {
+            label.RightToLeft = RightToLeft.Yes;
+            label.TextAlign = ContentAlignment.MiddleLeft;
+        }
+    }
+
+    if (control is TextBox)
+    {
+        TextBox box = (TextBox)control;
+        box.RightToLeft = RightToLeft.No;
+        box.TextAlign = HorizontalAlignment.Right;
+    }
+}
             foreach (Control control in menuPanel.Controls)
                 if (control is Button) control.BackColor = Color.FromArgb(24, 59, 91);
             button.BackColor = Color.FromArgb(35, 105, 158);
