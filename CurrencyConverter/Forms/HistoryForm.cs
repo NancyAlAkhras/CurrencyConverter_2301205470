@@ -38,7 +38,29 @@ namespace CurrencyConverter.Forms
                 startPicker.Value = dates[0];
                 endPicker.Value = dates[dates.Count - 1];
             }
-            Draw(false);
+            startPicker.Format = DateTimePickerFormat.Custom;
+endPicker.Format = DateTimePickerFormat.Custom;
+
+startPicker.RightToLeft = RightToLeft.No;
+endPicker.RightToLeft = RightToLeft.No;
+
+Action updateDates = () =>
+{
+    startPicker.CustomFormat = "'" +
+        startPicker.Value.ToString("dd-MM-yyyy",
+        CultureInfo.InvariantCulture) + "'";
+
+    endPicker.CustomFormat = "'" +
+        endPicker.Value.ToString("dd-MM-yyyy",
+        CultureInfo.InvariantCulture) + "'";
+};
+
+startPicker.ValueChanged += (s, e) => updateDates();
+endPicker.ValueChanged += (s, e) => updateDates();
+
+updateDates();
+
+Draw(false);
         }
         private void ShowClick(object sender, EventArgs e) { Draw(true); }
         private void Draw(bool notify)
