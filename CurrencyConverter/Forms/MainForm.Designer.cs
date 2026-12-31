@@ -1,0 +1,156 @@
+﻿using System;
+using System.Drawing;
+using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
+
+namespace CurrencyConverter.Forms
+{
+    public partial class MainForm
+    {
+        private System.ComponentModel.IContainer components = null;
+        private Panel contentPanel;
+        private Panel menuPanel;
+        private Button menuButton;
+        private Button homeButton;
+        private Button ratesButton;
+        private Button convertButton;
+        private Button favoritesButton;
+        private Button historyButton;
+        private Button logoutButton;
+        
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && components != null) components.Dispose();
+            base.Dispose(disposing);
+        }
+        private void InitializeComponent()
+        {
+            SuspendLayout();
+            contentPanel = new Panel();
+            contentPanel.Name = "contentPanel";
+            contentPanel.Location = new Point(0, 0);
+            contentPanel.Size = new Size(740, 590);
+            contentPanel.Dock = DockStyle.Fill;
+            menuPanel = new Panel();
+            menuPanel.Name = "menuPanel";
+            menuPanel.Location = new Point(740, 0);
+            menuPanel.Size = new Size(180, 590);
+            menuPanel.Dock = DockStyle.Right;
+            menuPanel.BackColor = Color.FromArgb(24, 59, 91);
+            menuButton = new Button();
+            menuButton.Name = "menuButton";
+            menuButton.Location = new Point(0, 0);
+            menuButton.Size = new Size(180, 48);
+            menuButton.Text = "القائمة  ☰";
+            menuButton.BackColor = Color.FromArgb(24, 59, 91);
+            menuButton.ForeColor = Color.White;
+            menuButton.FlatStyle = FlatStyle.Flat;
+            menuButton.FlatAppearance.BorderSize = 0;
+            menuButton.UseVisualStyleBackColor = false;
+            menuButton.Cursor = Cursors.Hand;
+            menuButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            homeButton = new Button();
+            homeButton.Name = "homeButton";
+            homeButton.Location = new Point(0, 56);
+            homeButton.Size = new Size(180, 48);
+            homeButton.Text = "الرئيسية";
+            homeButton.BackColor = Color.FromArgb(24, 59, 91);
+            homeButton.ForeColor = Color.White;
+            homeButton.FlatStyle = FlatStyle.Flat;
+            homeButton.FlatAppearance.BorderSize = 0;
+            homeButton.UseVisualStyleBackColor = false;
+            homeButton.Cursor = Cursors.Hand;
+            homeButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            ratesButton = new Button();
+            ratesButton.Name = "ratesButton";
+            ratesButton.Location = new Point(0, 108);
+            ratesButton.Size = new Size(180, 48);
+            ratesButton.Text = "أسعار العملات";
+            ratesButton.BackColor = Color.FromArgb(24, 59, 91);
+            ratesButton.ForeColor = Color.White;
+            ratesButton.FlatStyle = FlatStyle.Flat;
+            ratesButton.FlatAppearance.BorderSize = 0;
+            ratesButton.UseVisualStyleBackColor = false;
+            ratesButton.Cursor = Cursors.Hand;
+            ratesButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            convertButton = new Button();
+            convertButton.Name = "convertButton";
+            convertButton.Location = new Point(0, 160);
+            convertButton.Size = new Size(180, 48);
+            convertButton.Text = "تحويل العملات";
+            convertButton.BackColor = Color.FromArgb(24, 59, 91);
+            convertButton.ForeColor = Color.White;
+            convertButton.FlatStyle = FlatStyle.Flat;
+            convertButton.FlatAppearance.BorderSize = 0;
+            convertButton.UseVisualStyleBackColor = false;
+            convertButton.Cursor = Cursors.Hand;
+            convertButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            favoritesButton = new Button();
+            favoritesButton.Name = "favoritesButton";
+            favoritesButton.Location = new Point(0, 212);
+            favoritesButton.Size = new Size(180, 48);
+            favoritesButton.Text = "المفضلة";
+            favoritesButton.BackColor = Color.FromArgb(24, 59, 91);
+            favoritesButton.ForeColor = Color.White;
+            favoritesButton.FlatStyle = FlatStyle.Flat;
+            favoritesButton.FlatAppearance.BorderSize = 0;
+            favoritesButton.UseVisualStyleBackColor = false;
+            favoritesButton.Cursor = Cursors.Hand;
+            favoritesButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            historyButton = new Button();
+            historyButton.Name = "historyButton";
+            historyButton.Location = new Point(0, 264);
+            historyButton.Size = new Size(180, 48);
+            historyButton.Text = "التحليل التاريخي";
+            historyButton.BackColor = Color.FromArgb(24, 59, 91);
+            historyButton.ForeColor = Color.White;
+            historyButton.FlatStyle = FlatStyle.Flat;
+            historyButton.FlatAppearance.BorderSize = 0;
+            historyButton.UseVisualStyleBackColor = false;
+            historyButton.Cursor = Cursors.Hand;
+            historyButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            logoutButton = new Button();
+            logoutButton.Name = "logoutButton";
+            logoutButton.Location = new Point(0, 316);
+            logoutButton.Size = new Size(180, 48);
+            logoutButton.Text = "تسجيل الخروج";
+            logoutButton.BackColor = Color.FromArgb(24, 59, 91);
+            logoutButton.ForeColor = Color.White;
+            logoutButton.FlatStyle = FlatStyle.Flat;
+            logoutButton.FlatAppearance.BorderSize = 0;
+            logoutButton.UseVisualStyleBackColor = false;
+            logoutButton.Cursor = Cursors.Hand;
+            logoutButton.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            this.Controls.Add(contentPanel);
+            this.Controls.Add(menuPanel);
+            menuPanel.Controls.Add(menuButton);
+            menuPanel.Controls.Add(homeButton);
+            menuPanel.Controls.Add(ratesButton);
+            menuPanel.Controls.Add(convertButton);
+            menuPanel.Controls.Add(favoritesButton);
+            menuPanel.Controls.Add(historyButton);
+            menuPanel.Controls.Add(logoutButton);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            Font = new Font("Segoe UI", 10F);
+            BackColor = Color.FromArgb(241, 246, 250);
+            ForeColor = Color.FromArgb(29, 51, 69);
+            ClientSize = new Size(920, 590);
+            RightToLeft = RightToLeft.Yes;
+            RightToLeftLayout = false;
+            Text = "Currency Converter Application";
+            Name = "MainForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            MinimumSize = new Size(936, 630);
+            menuButton.Click += ToggleMenu;
+            homeButton.Click += HomeClick;
+            ratesButton.Click += RatesClick;
+            convertButton.Click += ConvertClick;
+            favoritesButton.Click += FavoritesClick;
+            historyButton.Click += HistoryClick;
+            logoutButton.Click += LogoutClick;
+            ResumeLayout(false);
+            PerformLayout();
+        }
+    }
+}
