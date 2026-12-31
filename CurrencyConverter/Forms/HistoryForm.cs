@@ -38,28 +38,48 @@ namespace CurrencyConverter.Forms
                 startPicker.Value = dates[0];
                 endPicker.Value = dates[dates.Count - 1];
             }
-            startPicker.Format = DateTimePickerFormat.Custom;
-endPicker.Format = DateTimePickerFormat.Custom;
-
-startPicker.RightToLeft = RightToLeft.No;
-endPicker.RightToLeft = RightToLeft.No;
-
-Action updateDates = () =>
+          foreach (DateTimePicker picker in new[]
 {
-    startPicker.CustomFormat = "'" +
-        startPicker.Value.ToString("dd-MM-yyyy",
-        CultureInfo.InvariantCulture) + "'";
+    startPicker, endPicker
+})
+{
+    picker.RightToLeft = RightToLeft.No;
+    picker.RightToLeftLayout = false;
 
-    endPicker.CustomFormat = "'" +
-        endPicker.Value.ToString("dd-MM-yyyy",
-        CultureInfo.InvariantCulture) + "'";
-};
+    Label dateText = new Label();
 
-startPicker.ValueChanged += (s, e) => updateDates();
-endPicker.ValueChanged += (s, e) => updateDates();
+    dateText.AutoSize = false;
+    dateText.BackColor = Color.White;
+    dateText.ForeColor = Color.Black;
+    dateText.RightToLeft = RightToLeft.No;
+    dateText.TextAlign = ContentAlignment.MiddleLeft;
+    dateText.Font = picker.Font;
 
-updateDates();
+    dateText.SetBounds(
+        picker.Left + 3,
+        picker.Top + 3,
+        picker.Width - SystemInformation.VerticalScrollBarWidth - 7,
+        picker.Height - 6
+    );
 
+    dateText.Anchor = picker.Anchor;
+
+    dateText.Text = picker.Value.ToString(
+        "dd-MM-yyyy",
+        CultureInfo.InvariantCulture
+    );
+
+    picker.ValueChanged += (s, e) =>
+    {
+        dateText.Text = picker.Value.ToString(
+            "dd-MM-yyyy",
+            CultureInfo.InvariantCulture
+        );
+    };
+
+    Controls.Add(dateText);
+    dateText.BringToFront();
+}
 Draw(false);
         }
         private void ShowClick(object sender, EventArgs e) { Draw(true); }
