@@ -1,0 +1,53 @@
+name: Build Currency Converter
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Windows Forms Application
+        run: |
+          msbuild CurrencyConverter.sln /t:Rebuild /p:Configuration=Release /p:Platform="Any CPU"
+
+      - name: Run automated tests
+        shell: pwsh
+        run: |
+          & ".\CurrencyConverter.Tests\bin\Release\CurrencyConverter.Tests.exe"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Tests failed"
+          }
+
+      - name: Verify application files
+        shell: pwsh
+        run: |
+          $folder = "CurrencyConverter/bin/Release"
+          if (!(Test-Path "$folder/CurrencyConverter.exe")) {
+            throw "EXE not found"
+          }
+          $files = @(Get-ChildItem "$folder/Data/*.json")
+          if ($files.Count -ne 5) {
+            throw "Missing JSON files"
+          }
+          Write-Host "Application files verified"
+
+      - name: Upload Windows Application
+        uses: actions/upload-artifact@v4
+        with:
+          name: CurrencyConverter-Windows
+          path: CurrencyConverter/bin/Release/
+          if-no-files-found: error
+          retention-days: 14
